@@ -7,8 +7,11 @@ A Windows [skill](skills/everything-cli/SKILL.md) for AI agents that search file
 ## Key features
 
 - **Only Everything and its official [CLI](https://www.voidtools.com/support/everything/command_line_interface/) are required.** The agent calls `es.exe` directly. No MCP server, Python or Node.js needed.
-- **Fewer files to read.** The agent uses the Everything index to filter by folder, extension, size or date before searching file contents with `content:`. It can also use `rg` if already installed.
+- **Fewer files to read.** The agent uses the Everything index to filter by folder, extension, size or date before searching file contents with `content:`.
 - **Less context used.** The agent pages through large result sets and returns matching paths or line numbers without loading entire files into the conversation.
+
+> [!TIP]
+> [ripgrep (`rg`)](https://github.com/BurntSushi/ripgrep) is optional for text searches. If you use Hermes Desktop, it should already be included.
 
 ## Installation
 
@@ -34,7 +37,7 @@ Tell me where you installed the skill and whether the search worked.
 2. Copy or link the entire `skills/everything-cli` directory into your agent’s skills directory. For Hermes, use the active profile’s `$HERMES_HOME/skills`. You can also manage the directory in the CC Switch Skills panel.
 3. Refresh the skill list and invoke `everything-cli` in a session with local shell access.
 
-## Ask your agent
+## Try it
 
 ```text
 Use everything-cli to find JSON and INI files in my Documents folder that contain

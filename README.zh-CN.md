@@ -7,8 +7,11 @@
 ## 核心特色
 
 - **只需 Everything 和[官方 CLI](https://www.voidtools.com/support/everything/command_line_interface/)**。Agent 直接调用 `es.exe`，无需额外安装 MCP 服务、Python 或 Node.js。
-- **减少文件读取**。Agent 先用 Everything 索引按目录、扩展名、大小或日期筛选，再用原生 `content:` 搜索候选文件的正文。已有 `rg` 时也可选用。
+- **减少文件读取**。Agent 先用 Everything 索引按目录、扩展名、大小或日期筛选，再用原生 `content:` 搜索候选文件的正文。
 - **节省上下文**。结果多时分页处理，按需返回匹配路径或行号，避免把整份文件塞进对话。
+
+> [!TIP]
+> 搜索正文时也可选用 [ripgrep（`rg`）](https://github.com/BurntSushi/ripgrep)。如果你使用 Hermes Desktop，通常已内置 `rg`，无需另行安装。
 
 ## 安装
 
@@ -33,7 +36,7 @@ https://github.com/pakingdom/everything-cli-skill
 2. 将 `skills/everything-cli` 整个目录复制或链接到 Agent 的技能目录。Hermes 使用当前配置的 `$HERMES_HOME/skills`。也可通过 CC Switch 的 Skills 面板管理这个目录。
 3. 刷新技能列表，在支持本机终端的会话中调用 `everything-cli`。
 
-## 发给 Agent 的示例
+## 试一试
 
 ```text
 用 everything-cli 查找我的文档目录中包含独立数字 8080 的 JSON 和 INI 文件。
