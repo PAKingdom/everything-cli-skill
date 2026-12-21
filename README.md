@@ -2,9 +2,13 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-This [skill](skills/everything-cli/SKILL.md) lets Windows agents search files directly with the official [Everything CLI](https://www.voidtools.com/support/everything/command_line_interface/) (`es.exe`). **Everything and its CLI are the only dependencies.**
+A Windows [skill](skills/everything-cli/SKILL.md) for AI agents that search files by name, metadata or content.
 
-The agent uses the index to filter files by folder, extension or size before searching their contents. It reads fewer files and returns only the paths or line numbers you need.
+## Key features
+
+- **Only Everything and its official [CLI](https://www.voidtools.com/support/everything/command_line_interface/) are required.** The agent calls `es.exe` directly. No MCP server, Python or Node.js needed.
+- **Fewer files to read.** The agent uses the Everything index to filter by folder, extension, size or date before searching file contents with `content:`. It can also use `rg` if already installed.
+- **Less context used.** The agent pages through large result sets and returns matching paths or line numbers without loading entire files into the conversation.
 
 ## Installation
 
@@ -23,6 +27,12 @@ Skip MCP and ripgrep installation. Refresh the skill list, verify that
 the agent recognizes the skill, and run a read-only search for es.exe.
 Tell me where you installed the skill and whether the search worked.
 ```
+
+### Manual installation
+
+1. Download [Everything](https://www.voidtools.com/downloads/) and the [ES command-line client](https://github.com/voidtools/ES/releases). Run Everything in your current Windows session. Place `es.exe` in a trusted directory on `PATH` or give your agent its full path.
+2. Copy or link the entire `skills/everything-cli` directory into your agent’s skills directory. For Hermes, use the active profile’s `$HERMES_HOME/skills`. You can also manage the directory in the CC Switch Skills panel.
+3. Refresh the skill list and invoke `everything-cli` in a session with local shell access.
 
 ## Ask your agent
 

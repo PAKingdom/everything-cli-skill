@@ -2,9 +2,13 @@
 
 [English](README.md) · **简体中文**
 
-这个 [Skill](skills/everything-cli/SKILL.md) 让 Windows 上的 Agent 直接调用官方 [Everything CLI](https://www.voidtools.com/support/everything/command_line_interface/)（`es.exe`）搜索文件。**有 Everything 和官方 CLI 就能用，无需安装其他软件。**
+让 AI Agent 在 Windows 上按文件名、属性或正文搜索文件的 [Skill](skills/everything-cli/SKILL.md)。
 
-Agent 先用索引按目录、扩展名或大小筛选文件，再查正文，减少不必要的文件读取，只返回所需的路径或行号。
+## 核心特色
+
+- **只需 Everything 和[官方 CLI](https://www.voidtools.com/support/everything/command_line_interface/)**。Agent 直接调用 `es.exe`，无需额外安装 MCP 服务、Python 或 Node.js。
+- **减少文件读取**。Agent 先用 Everything 索引按目录、扩展名、大小或日期筛选，再用原生 `content:` 搜索候选文件的正文。已有 `rg` 时也可选用。
+- **节省上下文**。结果多时分页处理，按需返回匹配路径或行号，避免把整份文件塞进对话。
 
 ## 安装
 
@@ -22,6 +26,12 @@ https://github.com/pakingdom/everything-cli-skill
 刷新技能列表，确认 Agent 能识别该技能，再用它只读搜索 es.exe。
 告诉我技能的安装路径和搜索是否成功。
 ```
+
+### 手动安装
+
+1. 从 [voidtools](https://www.voidtools.com/downloads/) 获取 Everything 和 [ES 命令行客户端](https://github.com/voidtools/ES/releases)。在当前 Windows 用户会话中运行 Everything。将 `es.exe` 放在可信的 PATH 目录，或告诉 Agent 完整路径。
+2. 将 `skills/everything-cli` 整个目录复制或链接到 Agent 的技能目录。Hermes 使用当前配置的 `$HERMES_HOME/skills`。也可通过 CC Switch 的 Skills 面板管理这个目录。
+3. 刷新技能列表，在支持本机终端的会话中调用 `everything-cli`。
 
 ## 发给 Agent 的示例
 
