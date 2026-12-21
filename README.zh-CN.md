@@ -23,21 +23,14 @@ https://github.com/pakingdom/everything-cli-skill
 告诉我技能的安装路径和搜索是否成功。
 ```
 
-### 手动安装
+## 发给 Agent 的示例
 
-1. 从 [voidtools](https://www.voidtools.com/downloads/) 获取 Everything 和 [ES 命令行客户端](https://github.com/voidtools/ES/releases)。在当前 Windows 用户会话中运行 Everything。将 `es.exe` 放在可信的 PATH 目录，或告诉 Agent 完整路径。
-2. 将 `skills/everything-cli` 整个目录复制或链接到 Agent 的技能目录。Hermes 使用当前配置的 `$HERMES_HOME/skills`。也可通过 CC Switch 的 Skills 面板管理这个目录。
-3. 刷新技能列表，在支持本机终端的会话中调用 `everything-cli`。
-
-## 试一试
-
-> 在我的文档目录中找出正文包含 8080 的 JSON 和 INI 文件，只列路径。区分独立数字与更长数字中的片段。
-
-如果 `es.exe` 已在 `PATH` 中，可在 PowerShell 中先查看候选文件，再搜索正文。每条命令最多显示 20 条结果。
-
-```powershell
-es.exe -path "$env:USERPROFILE\Documents" -n 20 'ext:json;ini'
-es.exe -path "$env:USERPROFILE\Documents" -n 20 'ext:json;ini' 'content:8080'
+```text
+用 everything-cli 查找我的文档目录中包含独立数字 8080 的 JSON 和 INI 文件。
+只返回文件路径和行号。
 ```
 
-`content:8080` 是子串查询。技能中另有独立数字复核、分页和 Git Bash 示例。Everything 1.4 会读取候选文件，范围越大耗时越长。未索引、无权限和缺少文档筛选器都可能导致遗漏。搜索在本机执行，返回给 Agent 的路径或片段可能进入模型上下文。
+```text
+用 everything-cli 在下载目录里找出最近 7 天修改过的 ZIP 文件。
+按大小降序列出前 10 个，显示路径、大小和修改时间。
+```

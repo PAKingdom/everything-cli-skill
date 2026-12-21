@@ -24,21 +24,14 @@ the agent recognizes the skill, and run a read-only search for es.exe.
 Tell me where you installed the skill and whether the search worked.
 ```
 
-### Manual installation
+## Ask your agent
 
-1. Download [Everything](https://www.voidtools.com/downloads/) and the [ES command-line client](https://github.com/voidtools/ES/releases). Run Everything in your current Windows session. Place `es.exe` in a trusted directory on `PATH` or give your agent its full path.
-2. Copy or link the entire `skills/everything-cli` directory into your agent’s skills directory. For Hermes, use the active profile’s `$HERMES_HOME/skills`. You can also manage the directory in the CC Switch Skills panel.
-3. Refresh the skill list and invoke `everything-cli` in a session with local shell access.
-
-## Try it
-
-> Find JSON and INI files in my Documents folder that contain 8080 as a standalone number. Return only the paths. Exclude matches inside longer numbers.
-
-With `es.exe` on `PATH`, run these PowerShell commands to preview candidate files and then search their contents. Each command displays up to 20 results.
-
-```powershell
-es.exe -path "$env:USERPROFILE\Documents" -n 20 'ext:json;ini'
-es.exe -path "$env:USERPROFILE\Documents" -n 20 'ext:json;ini' 'content:8080'
+```text
+Use everything-cli to find JSON and INI files in my Documents folder that contain
+8080 as a standalone number. Return only file paths and line numbers.
 ```
 
-`content:8080` matches substrings. See the skill for the standalone number check, pagination and Git Bash examples. Everything 1.4 reads candidate files on demand, so broad searches can take time. Unindexed locations, limited permissions or missing document filters can cause missed matches. Searches run locally, but paths and excerpts returned to your agent may enter the model’s context.
+```text
+Use everything-cli to find the 10 largest ZIP files in Downloads modified
+in the last 7 days. List their paths, sizes and modification dates.
+```
