@@ -2,16 +2,9 @@
 
 [English](README.md) · **简体中文**
 
-让 Windows 上的 AI Agent 直接调用 voidtools 官方 [Everything CLI](https://www.voidtools.com/support/everything/command_line_interface/)（`es.exe`） 查找文件、文件夹和正文。你在 Everything 搜索框里熟悉的 `content:8080`，Agent 也能用。
+这个 [Skill](skills/everything-cli/SKILL.md) 让 Windows 上的 Agent 直接调用官方 [Everything CLI](https://www.voidtools.com/support/everything/command_line_interface/)（`es.exe`）搜索文件。**有 Everything 和官方 CLI 就能用，无需安装其他软件。**
 
-## 为什么选这个 Skill
-
-- **原生搜索正文**。先用 Everything 索引按目录、扩展名或大小缩小范围，再用 `content:` 查正文。即使没装 ripgrep，也能找出哪些配置文件包含某个端口号。
-- **ripgrep 可选**。已安装 `rg` 时，Agent 可以用它在已知目录或候选文本文件中定位行号。你也可以明确指定全程用 Everything 搜索。
-- **区分相似数字**。`content:8080` 也会匹配 `180800`。需要精确结果时，Agent 可用 PowerShell 复核纯文本文件，只返回路径和行号。
-- **方便多个 Agent 共用**。整个技能只有一份 [SKILL.md](skills/everything-cli/SKILL.md)，提供 PowerShell 和 Git Bash 示例。复制或链接即可，无需 Python、Node.js、MCP 服务或 HTTP 端口。
-
-已在 Windows 上用 Everything 1.4.1.1028 和 ES 1.1.1.40 验证原生正文搜索、`rg` 复核和分页。此社区技能与 voidtools 无隶属关系，仓库不包含可执行文件。
+Agent 先用索引按目录、扩展名或大小筛选文件，再查正文，减少不必要的文件读取，只返回所需的路径或行号。
 
 ## 安装
 

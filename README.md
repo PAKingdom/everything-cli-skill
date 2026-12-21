@@ -2,16 +2,9 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-Give your AI agent access to Windows file, folder and content searches through the official [Everything CLI](https://www.voidtools.com/support/everything/command_line_interface/) (`es.exe`). The same `content:8080` query you use in the Everything search box works here too.
+This [skill](skills/everything-cli/SKILL.md) lets Windows agents search files directly with the official [Everything CLI](https://www.voidtools.com/support/everything/command_line_interface/) (`es.exe`). **Everything and its CLI are the only dependencies.**
 
-## Why use this skill?
-
-- **Search file contents with Everything.** Narrow the list by folder, extension or size using the index, then use `content:` to find configuration files that mention a port number.
-- **Use ripgrep when it helps.** If `rg` is available, your agent can use it to locate matching lines in plain text. You can also ask the agent to use Everything alone.
-- **Match standalone numbers.** `content:8080` also finds `180800`. The skill shows how to check digit boundaries in PowerShell and return only file paths and line numbers.
-- **Share one file across agents.** [SKILL.md](skills/everything-cli/SKILL.md) includes PowerShell and Git Bash examples. It requires no Python, Node.js, MCP server or HTTP port.
-
-Native content search, ripgrep verification and pagination were tested on Windows with Everything 1.4.1.1028 and ES 1.1.1.40. This independent community project is unaffiliated with voidtools and distributes no binaries.
+The agent uses the index to filter files by folder, extension or size before searching their contents. It reads fewer files and returns only the paths or line numbers you need.
 
 ## Installation
 
