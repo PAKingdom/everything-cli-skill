@@ -15,6 +15,24 @@ Native content search, ripgrep verification and pagination were tested on Window
 
 ## Installation
 
+### Ask your agent to install it
+
+Click the copy button in the top-right corner of the block, then paste the message into your agent’s chat and send it.
+
+```text
+Install the everything-cli skill for my active agent profile on Windows.
+Use the skills/everything-cli folder from this repository:
+https://github.com/pakingdom/everything-cli-skill
+
+Reuse Everything and es.exe if available. Get any missing components
+from voidtools and start Everything in my desktop session if needed.
+Skip MCP and ripgrep installation. Refresh the skill list, verify that
+the agent recognizes the skill, and run a read-only search for es.exe.
+Tell me where you installed the skill and whether the search worked.
+```
+
+### Manual installation
+
 1. Download [Everything](https://www.voidtools.com/downloads/) and the [ES command-line client](https://github.com/voidtools/ES/releases). Run Everything in your current Windows session. Place `es.exe` in a trusted directory on `PATH` or give your agent its full path.
 2. Copy or link the entire `skills/everything-cli` directory into your agent’s skills directory. For Hermes, use the active profile’s `$HERMES_HOME/skills`. You can also manage the directory in the CC Switch Skills panel.
 3. Refresh the skill list and invoke `everything-cli` in a session with local shell access.
