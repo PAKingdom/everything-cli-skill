@@ -5,6 +5,8 @@ description: Use when searching Windows names or content via es.exe.
 
 # Everything CLI · 文件与正文搜索
 
+**ripgrep (`rg`) is optional.** For plain text in a known folder or candidate files, use `rg` if available, especially for line numbers. If `rg` is missing or the user asks for Everything, use the official `es.exe` with native `content:` directly. Do not install `rg` for a search. Account for hidden and ignored files when searching directories with `rg`, which skips them by default.
+
 ## When to Use
 
 Use for Windows filename, folder, metadata and file body queries, including configuration values across projects.
